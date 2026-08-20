@@ -1,6 +1,7 @@
 name: System Report
 
-on: push
+on:
+  push:
 
 jobs:
   system-info:
@@ -16,7 +17,7 @@ jobs:
 
       - name: Show current date and time
         run: date
-    
+
       - name: Install tree
         run: |
           sudo apt-get update
@@ -24,7 +25,8 @@ jobs:
 
       - name: Show home directory structure
         run: tree -L 2 "$HOME"
-   tool-check:
+
+  tool-check:
     runs-on: ubuntu-latest
     steps:
       - name: Install jq
@@ -39,6 +41,6 @@ jobs:
             "status": "success",
             "runner": "ubuntu"
           }' > report.json
+
       - name: Read value from report.json
         run: jq -r '.status' report.json
-        
