@@ -1,0 +1,44 @@
+name: System Report
+
+on: push
+
+jobs:
+  system-info:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show OS and kernel
+        run: |
+          uname -s
+          uname -r
+
+      - name: Show free disk space
+        run: df -h
+
+      - name: Show current date and time
+        run: date
+    
+      - name: Install tree
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tree
+
+      - name: Show home directory structure
+        run: tree -L 2 "$HOME"
+   tool-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install jq
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y jq
+
+      - name: Create report.json
+        run: |
+          echo '{
+            "name": "System Report",
+            "status": "success",
+            "runner": "ubuntu"
+          }' > report.json
+      - name: Read value from report.json
+        run: jq -r '.status' report.json
+        
